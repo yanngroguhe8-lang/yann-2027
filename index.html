@@ -308,18 +308,206 @@
     }
 
     body.reduced-motion .star { animation: none; }
+
+    .hero > * {
+      animation: hero-arrive .9s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .hero > :nth-child(2) { animation-delay: .12s; }
+    .hero > :nth-child(3) { animation-delay: .24s; }
+    .hero > :nth-child(4) { animation-delay: .36s; }
+    .hero > :nth-child(5) { animation-delay: .48s; }
+    .hero > :nth-child(6) { animation-delay: .6s; }
+    .hero > :nth-child(7) { animation-delay: .72s; }
+
+    @keyframes hero-arrive {
+      from { opacity: 0; transform: translateY(28px) scale(.98); filter: blur(7px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    #celebration {
+      display: none;
+      margin: 0 0 25px;
+      color: var(--gold-light);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.7rem, 5vw, 2.8rem);
+      text-shadow: 0 0 30px rgba(255, 225, 161, .55);
+      animation: celebration-glow 2s ease-in-out infinite alternate;
+    }
+
+    body.is-new-year #celebration { display: block; }
+    body.is-new-year .countdown { display: none; }
+    body.is-new-year #year { color: var(--gold-light); }
+    body.is-locked #name-form,
+    body.is-locked .signature,
+    body.is-locked .personal-card,
+    body.is-locked .message { display: none; }
+    body.is-new-year .locked-copy { display: none; }
+
+    .locked-copy {
+      max-width: 34rem;
+      margin: 0 0 26px;
+      color: #d1cfd9;
+      line-height: 1.65;
+    }
+
+    @keyframes celebration-glow {
+      to { text-shadow: 0 0 45px rgba(255, 225, 161, .9); }
+    }
+
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .message-inner {
+      transform-style: preserve-3d;
+      transition: transform .6s cubic-bezier(.2, .8, .2, 1), box-shadow .6s ease;
+    }
+
+    .message-inner:hover {
+      transform: perspective(1200px) rotateX(1deg) rotateY(-1deg) translateY(-4px);
+      box-shadow: 0 40px 100px rgba(0, 0, 0, .4);
+    }
+
+    .wishes .wish,
+    .intro,
+    .personal-card {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .65s ease, transform .65s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .in-view .wish,
+    .in-view .intro,
+    .in-view .personal-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .in-view .wish:nth-child(2) { transition-delay: .1s; }
+    .in-view .wish:nth-child(3) { transition-delay: .2s; }
+    .in-view .wish:nth-child(4) { transition-delay: .3s; }
+
+    .personal-card {
+      display: none;
+      margin: 0 auto 28px;
+      padding: clamp(24px, 5vw, 44px);
+      border: 1px solid rgba(255, 225, 161, .24);
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(38, 39, 78, .92), rgba(15, 17, 38, .92));
+      box-shadow: 0 25px 80px rgba(0, 0, 0, .32), inset 0 1px rgba(255, 255, 255, .08);
+    }
+
+    .personal-card.visible {
+      display: block;
+      animation: card-appear .75s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    @keyframes card-appear {
+      from { opacity: 0; transform: translateY(30px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .personal-card h2 {
+      margin: 0 0 14px;
+      color: var(--gold-light);
+      font: 400 clamp(1.8rem, 5vw, 3rem)/1.1 Georgia, "Times New Roman", serif;
+    }
+
+    .personal-card p {
+      margin: 0;
+      color: #f0edf5;
+      font: clamp(1.05rem, 2.5vw, 1.3rem)/1.75 Georgia, "Times New Roman", serif;
+    }
+
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .share-actions button {
+      flex: 1 1 220px;
+      min-height: 52px;
+    }
+
+    #share-whatsapp {
+      color: #fff;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+    }
+
+    #copy-message {
+      border: 1px solid rgba(255, 225, 161, .35);
+      color: var(--gold-light);
+      background: rgba(255, 255, 255, .07);
+    }
+
+    #copy-status {
+      min-height: 1.4em;
+      margin-top: 10px;
+      color: #9ff0bd;
+      font-size: .95rem;
+    }
+
+    #name-error {
+      min-height: 1.4em;
+      margin: 8px 10px 0;
+      color: #ffb6b6;
+      text-align: left;
+      font-size: .9rem;
+    }
+
+    #name-list { display: none; }
+
+    .celebration-copy {
+      display: none;
+      max-width: 39rem;
+      margin: -12px auto 28px;
+      color: #e6e2ec;
+      line-height: 1.65;
+    }
+
+    body.is-new-year .celebration-copy { display: block; }
+    body.reduced-motion *, body.reduced-motion *::before, body.reduced-motion *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: .01ms !important;
+    }
+
+    @media (max-width: 520px) {
+      .share-actions { display: grid; }
+      .share-actions button { width: 100%; }
+      .message-inner:hover { transform: none; }
+      .motion-toggle { width: 44px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
   <div class="stars" id="stars" aria-hidden="true"></div>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
 
   <main>
     <section class="hero" aria-labelledby="year">
       <p class="eyebrow">YANN présente…</p>
       <h1 id="year">2027</h1>
       <p class="tagline">« À nous de l’écrire. »</p>
+      <p class="locked-copy" id="locked-copy">La surprise s’ouvrira à minuit, heure de Côte d’Ivoire (UTC+0).</p>
+      <p id="celebration" role="status">2027 EST LÀ !</p>
+      <p class="celebration-copy" id="celebration-copy">Une nouvelle page s’ouvre. Que cette année soit lumineuse, généreuse et remplie de beaux commencements !</p>
 
-      <div class="countdown" aria-label="Compte à rebours jusqu’à 2027">
+      <div class="countdown" id="countdown" aria-label="Compte à rebours jusqu’au 1er janvier 2027, heure de Côte d’Ivoire">
         <div class="unit"><strong id="days">00</strong><span>Jours</span></div>
         <div class="unit"><strong id="hours">00</strong><span>Heures</span></div>
         <div class="unit"><strong id="minutes">00</strong><span>Minutes</span></div>
@@ -328,11 +516,28 @@
 
       <form class="reveal" id="name-form">
         <div class="name-row">
-          <input id="name" name="name" type="text" maxlength="40" autocomplete="given-name" placeholder="Ton prénom" aria-label="Ton prénom">
+          <input id="name" name="name" type="text" maxlength="40" autocomplete="given-name" placeholder="Ton prénom" aria-label="Ton prénom" aria-describedby="name-error" list="name-list" required>
+          <datalist id="name-list">
+            <option>Urielle</option><option>Yann</option><option>Kouassi</option><option>Akissi</option><option>Ornella</option><option>Grâce</option><option>Ibrahim</option><option>Esther</option><option>Naomi</option><option>Gabrielle</option>
+            <option>Aïcha</option><option>Adjoua</option><option>Affoué</option><option>Aya</option><option>Assi</option><option>Abla</option><option>Aminata</option><option>Fatou</option><option>Fatoumata</option><option>Fanta</option><option>Amadou</option><option>Yao</option><option>Koffi</option><option>Yasmine</option><option>Inès</option><option>Élodie</option><option>Jean-Baptiste</option><option>Marie-Claire</option><option>Jean-Luc</option><option>Anne-Sophie</option><option>Maëlys</option><option>Naël</option><option>Imani</option><option>Amara</option><option>Malik</option><option>Sarah</option><option>David</option><option>Chloé</option><option>Gabriel</option><option>Alex</option>
+            <option>Adama</option><option>Adjoumani</option><option>Akoua</option><option>Aman</option><option>Amenan</option><option>Arlette</option><option>Assouan</option><option>Atta</option><option>Awoulaba</option><option>Bakary</option><option>Bienvenue</option><option>Chaka</option><option>Daniella</option><option>Djeneba</option><option>Djénéba</option><option>Edwige</option><option>Fatim</option><option>Félicité</option><option>Gisèle</option><option>Habiba</option><option>Hawa</option><option>Ismaël</option><option>Kady</option><option>Kouadio</option><option>Kouamé</option><option>Kouman</option><option>Kobenan</option><option>Landry</option><option>Loukou</option><option>Mariam</option><option>Mohamed</option><option>N'Guessan</option><option>N’Guessan</option><option>Nafi</option><option>Odette</option><option>Oumar</option><option>Pascal</option><option>Rokia</option><option>Seydou</option><option>Sira</option><option>Souleymane</option><option>Thérèse</option><option>Yacouba</option>
+            <option>Abena</option><option>Abigail</option><option>Adwoa</option><option>Aïssata</option><option>Aïssatou</option><option>Alexandre</option><option>Ali</option><option>Alice</option><option>Amélie</option><option>André</option><option>Andrew</option><option>Angel</option><option>Anthony</option><option>Arthur</option><option>Assana</option><option>Audrey</option><option>Augustin</option><option>Axel</option><option>Béatrice</option><option>Benjamin</option><option>Brigitte</option><option>Camille</option><option>Carine</option><option>Caroline</option><option>Cédric</option><option>Clarisse</option><option>Clément</option><option>Diane</option><option>Dominique</option><option>Élise</option><option>Emmanuel</option><option>Éric</option><option>Eva</option><option>Fabrice</option><option>Fatima</option><option>François</option><option>Gérard</option><option>Hélène</option><option>Henri</option><option>Inaya</option><option>Isabelle</option><option>Jade</option><option>Joseph</option><option>Juliette</option><option>Kevin</option><option>Laurent</option><option>Léa</option><option>Lina</option><option>Lucas</option><option>Lucie</option><option>Madeleine</option><option>Marc</option><option>Marie</option><option>Mathieu</option><option>Michael</option><option>Mohammed</option><option>Nadia</option><option>Nathalie</option><option>Nicolas</option><option>Paul</option><option>Philippe</option><option>Raphaël</option><option>Rebecca</option><option>Rose</option><option>Samuel</option><option>Sandrine</option><option>Sophie</option><option>Victor</option><option>Victoria</option><option>William</option><option>Zara</option>
+          </datalist>
           <button type="submit">Découvrir mon message</button>
         </div>
+        <p id="name-error" role="alert"></p>
       </form>
       <p class="signature">Une attention de YANN · Pour nous tous.</p>
+    </section>
+
+    <section class="personal-card" id="personal-card" aria-live="polite" aria-labelledby="personal-title">
+      <h2 id="personal-title"></h2>
+      <p id="personal-message"></p>
+      <div class="share-actions">
+        <button id="share-whatsapp" type="button">Partager mes vœux sur WhatsApp</button>
+        <button id="copy-message" type="button">Copier mon message</button>
+      </div>
+      <p id="copy-status" role="status" aria-live="polite"></p>
     </section>
 
     <section class="message" id="message" aria-live="polite">
@@ -363,11 +568,13 @@
     </section>
   </main>
 
-  <button class="motion-toggle" id="motion-toggle" type="button" aria-label="Réduire les animations" title="Réduire les animations">◌</button>
+  <button class="motion-toggle" id="motion-toggle" type="button" aria-label="Réduire les animations" aria-pressed="false" title="Réduire les animations">◌</button>
 
   <script>
+    const SITE_URL = "https://yanngroguhe8-lang.github.io/yann-2027/";
     const starContainer = document.getElementById("stars");
-    const count = window.innerWidth < 600 ? 28 : 56;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const count = window.innerWidth < 600 ? 24 : 48;
 
     for (let i = 0; i < count; i++) {
       const star = document.createElement("span");
@@ -380,9 +587,134 @@
       starContainer.appendChild(star);
     }
 
+    const revealTargets = document.querySelectorAll(".message, .wish, .intro");
+    if ("IntersectionObserver" in window && !reducedMotion) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealTargets.forEach((target) => revealObserver.observe(target));
+    } else {
+      revealTargets.forEach((target) => target.classList.add("in-view"));
+    }
+
+    const fireworksCanvas = document.getElementById("fireworks");
+    const fireworksContext = fireworksCanvas.getContext("2d");
+    let particles = [];
+    let animationFrame = 0;
+    let countdownTimer = 0;
+    const newYearTimestamp = Date.UTC(2027, 0, 1, 0, 0, 0);
+
+    function resizeFireworksCanvas() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+      fireworksCanvas.width = Math.round(window.innerWidth * ratio);
+      fireworksCanvas.height = Math.round(window.innerHeight * ratio);
+      fireworksContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+
+    resizeFireworksCanvas();
+    window.addEventListener("resize", resizeFireworksCanvas, { passive: true });
+
+    function launchBurst() {
+      if (reducedMotion || document.body.classList.contains("reduced-motion")) return;
+      const originX = window.innerWidth * (0.18 + Math.random() * 0.64);
+      const originY = window.innerHeight * (0.14 + Math.random() * 0.38);
+      const colors = ["#ffe1a1", "#ff7196", "#9d8aff", "#7ee7d1", "#fff4d6"];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const burstCount = window.innerWidth < 600 ? 26 : 40;
+      for (let i = 0; i < burstCount; i++) {
+        const angle = (Math.PI * 2 * i) / burstCount;
+        const speed = 1.2 + Math.random() * 3.2;
+        particles.push({
+          x: originX, y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 45 + Math.random() * 28,
+          maxLife: 73,
+          color,
+          size: 1.4 + Math.random() * 1.8,
+          type: "spark"
+        });
+      }
+
+      const confettiCount = window.innerWidth < 600 ? 18 : 32;
+      for (let i = 0; i < confettiCount; i++) {
+        particles.push({
+          x: Math.random() * window.innerWidth,
+          y: -10 - Math.random() * 100,
+          vx: (Math.random() - 0.5) * 1.5,
+          vy: 1.2 + Math.random() * 2.4,
+          life: 160 + Math.random() * 80,
+          maxLife: 240,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          size: 3 + Math.random() * 3,
+          type: "confetti",
+          rotation: Math.random() * Math.PI
+        });
+      }
+      if (!animationFrame) animationFrame = requestAnimationFrame(drawFireworks);
+    }
+
+    function drawFireworks() {
+      animationFrame = 0;
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      fireworksContext.clearRect(0, 0, width, height);
+      particles = particles.filter((particle) => particle.life > 0 && particle.y < height + 24);
+      particles.forEach((particle) => {
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        particle.vy += particle.type === "spark" ? 0.035 : 0.012;
+        particle.life -= 1;
+        const opacity = Math.max(0, particle.life / particle.maxLife);
+        fireworksContext.globalAlpha = opacity;
+        fireworksContext.fillStyle = particle.color;
+        if (particle.type === "confetti") {
+          particle.rotation += particle.vx * 0.03;
+          fireworksContext.save();
+          fireworksContext.translate(particle.x, particle.y);
+          fireworksContext.rotate(particle.rotation);
+          fireworksContext.fillRect(-particle.size / 2, -particle.size / 2, particle.size, particle.size * 1.7);
+          fireworksContext.restore();
+        } else {
+          fireworksContext.beginPath();
+          fireworksContext.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+          fireworksContext.fill();
+        }
+      });
+      fireworksContext.globalAlpha = 1;
+      if (particles.length) animationFrame = requestAnimationFrame(drawFireworks);
+    }
+
+    function celebrateNewYear() {
+      if (document.body.classList.contains("is-new-year")) return;
+      document.body.classList.remove("is-locked");
+      document.body.classList.add("is-new-year");
+      document.getElementById("countdown").setAttribute("aria-label", "2027 est arrivé");
+      if (reducedMotion || document.body.classList.contains("reduced-motion")) return;
+      launchBurst();
+      window.setTimeout(launchBurst, 550);
+      window.setTimeout(launchBurst, 1150);
+      window.setTimeout(launchBurst, 1800);
+      window.setTimeout(() => {
+        particles = particles.filter((particle) => particle.type === "spark");
+      }, 3600);
+    }
+
     function updateCountdown() {
-      const target = new Date("2027-01-01T00:00:00");
-      const remaining = Math.max(0, target.getTime() - Date.now());
+      const remaining = newYearTimestamp - Date.now();
+      if (remaining <= 0) {
+        ["days", "hours", "minutes", "seconds"].forEach((id) => {
+          document.getElementById(id).textContent = "00";
+        });
+        celebrateNewYear();
+        window.clearInterval(countdownTimer);
+        return;
+      }
       const days = Math.floor(remaining / 86400000);
       const hours = Math.floor((remaining / 3600000) % 24);
       const minutes = Math.floor((remaining / 60000) % 60);
@@ -394,15 +726,96 @@
       document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
     }
 
+    if (Date.now() < newYearTimestamp) document.body.classList.add("is-locked");
     updateCountdown();
-    setInterval(updateCountdown, 1000);
+    if (Date.now() < newYearTimestamp) countdownTimer = window.setInterval(updateCountdown, 1000);
+
+    const nameInput = document.getElementById("name");
+    const nameError = document.getElementById("name-error");
+    const personalCard = document.getElementById("personal-card");
+    const personalTitle = document.getElementById("personal-title");
+    const personalMessage = document.getElementById("personal-message");
+    const shareButton = document.getElementById("share-whatsapp");
+    const copyButton = document.getElementById("copy-message");
+    const copyStatus = document.getElementById("copy-status");
+    let currentMessage = "";
+    let currentName = "";
+    const wishFormulations = [
+      (name) => `${name}, que cette année 2027 t’apporte la santé, la paix, le bonheur et de magnifiques opportunités. Que tes efforts portent leurs fruits et que tes rêves prennent progressivement vie. Je te souhaite une année exceptionnelle !`,
+      (name) => `En 2027, ${name}, je te souhaite une santé solide, une paix profonde et mille raisons de sourire. Que chaque projet avance, que les belles rencontres se multiplient et que tes rêves trouvent leur chemin. Belle et heureuse année !`,
+      (name) => `${name}, que 2027 soit une année lumineuse, pleine de santé, de sérénité et de réussite. Que ton courage ouvre de nouvelles portes, que tes efforts soient récompensés et que chaque jour t’offre un nouvel espoir. Excellente année à toi !`
+    ];
+    let lastFormulation = -1;
 
     document.getElementById("name-form").addEventListener("submit", (event) => {
       event.preventDefault();
-      const name = document.getElementById("name").value.trim();
-      const title = document.getElementById("personal-title");
-      title.textContent = name ? "Pour toi, " + name + "." : "Pour toi.";
-      document.getElementById("message").scrollIntoView({ behavior: "smooth" });
+      const name = nameInput.value.trim().normalize("NFC").replace(/\s+/gu, " ");
+      const validName = /^[\p{L}\p{M}]+(?:[ '\u2019-][\p{L}\p{M}]+)*$/u.test(name);
+      if (!name || name.length > 40 || !validName) {
+        nameError.textContent = "Saisis un prénom valide (lettres, accents, espaces ou traits d’union).";
+        nameInput.setAttribute("aria-invalid", "true");
+        nameInput.focus();
+        return;
+      }
+
+      nameError.textContent = "";
+      nameInput.removeAttribute("aria-invalid");
+      currentName = name;
+      let formulation = Math.floor(Math.random() * wishFormulations.length);
+      if (wishFormulations.length > 1 && formulation === lastFormulation) {
+        formulation = (formulation + 1) % wishFormulations.length;
+      }
+      lastFormulation = formulation;
+      currentMessage = wishFormulations[formulation](currentName);
+      personalTitle.textContent = `Un vœu pour ${currentName}`;
+      personalMessage.textContent = currentMessage;
+      copyStatus.textContent = "";
+      personalCard.classList.remove("visible");
+      requestAnimationFrame(() => personalCard.classList.add("visible"));
+      window.setTimeout(() => {
+        personalCard.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+      }, 80);
+    });
+
+    nameInput.addEventListener("input", () => {
+      if (nameError.textContent) {
+        nameError.textContent = "";
+        nameInput.removeAttribute("aria-invalid");
+      }
+    });
+
+    shareButton.addEventListener("click", () => {
+      if (!currentMessage) return;
+      const shareText = `${currentMessage}\n\nUne attention de YANN.\n${SITE_URL}`;
+      const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    });
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const temporaryField = document.createElement("textarea");
+      temporaryField.value = text;
+      temporaryField.setAttribute("readonly", "");
+      temporaryField.style.position = "fixed";
+      temporaryField.style.opacity = "0";
+      document.body.appendChild(temporaryField);
+      temporaryField.select();
+      const copied = document.execCommand("copy");
+      temporaryField.remove();
+      if (!copied) throw new Error("Le presse-papiers n’est pas disponible.");
+    }
+
+    copyButton.addEventListener("click", async () => {
+      if (!currentMessage) return;
+      try {
+        await copyText(currentMessage);
+        copyStatus.textContent = "Message copié !";
+      } catch {
+        copyStatus.textContent = "La copie automatique n’est pas disponible sur cet appareil.";
+      }
     });
 
     const motionToggle = document.getElementById("motion-toggle");
@@ -411,6 +824,8 @@
       motionToggle.textContent = reduced ? "●" : "◌";
       motionToggle.setAttribute("aria-pressed", String(reduced));
     });
+
+    if (Date.now() >= newYearTimestamp) celebrateNewYear();
   </script>
 </body>
 </html>
